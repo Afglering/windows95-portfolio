@@ -1,0 +1,66 @@
+/* Desktop Component Styles */
+
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  background: var(--win95-teal);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.desktop-icons-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 28px); /* Accounting for taskbar */
+  z-index: 1;
+}
+
+.desktop-icon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 75px;
+  padding: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.desktop-icon:active {
+  cursor: grabbing;
+}
+
+.desktop-icon.selected {
+  background: rgba(0, 0, 128, 0.3);
+  outline: 1px dotted var(--win95-white);
+  outline-offset: -1px;
+}
+
+.desktop-icon-image {
+  width: 32px;
+  height: 32px;
+  font-size: 32px;
+  margin-bottom: 4px;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.desktop-icon-label {
+  color: var(--win95-white);
+  text-align: center;
+  font-size: 11px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  word-wrap: break-word;
+  max-width: 75px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.desktop-icon.selected .desktop-icon-label {
+  background: var(--win95-blue);
+  color: var(--win95-white);
+  padding: 1px 2px;
+}
